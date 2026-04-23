@@ -158,8 +158,8 @@ nav.scrolled {
 }
 .hero-bg-glow {
   position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 55% 60% at 68% 50%, rgba(201,169,110,0.045) 0%, transparent 65%),
-              radial-gradient(ellipse 35% 40% at 15% 70%, rgba(78,205,196,0.03) 0%, transparent 60%);
+  background: radial-gradient(ellipse 50% 55% at 72% 46%, rgba(201,169,110,0.06) 0%, transparent 65%),
+              radial-gradient(ellipse 30% 35% at 12% 72%, rgba(78,205,196,0.025) 0%, transparent 60%);
 }
 .hero-left { position: relative; z-index: 2; }
 
@@ -235,10 +235,11 @@ nav.scrolled {
 .metric-num span { font-style: italic; font-size: 1.6rem; color: var(--gold); }
 .metric-label { font-size: 0.72rem; color: var(--text-3); margin-top: 6px; letter-spacing: 0.05em; }
 
-/* HERO RIGHT — CODE TERMINAL */
+/* HERO RIGHT */
 .hero-right {
   position: relative; z-index: 2;
-  display: flex; align-items: center; justify-content: flex-end;
+  display: flex; align-items: center; justify-content: center;
+  padding-right: 56px;
   opacity: 0; animation: fadeRight 1s 0.4s cubic-bezier(.23,1,.32,1) forwards;
 }
 .code-window {
@@ -296,13 +297,99 @@ nav.scrolled {
 .fb-text { color: var(--text-2); }
 .fb-text strong { color: var(--text); display: block; font-size: 0.8rem; font-weight: 500; }
 
-@keyframes float1 {
-  0%,100% { transform: translateY(0px) rotate(-1deg); }
-  50% { transform: translateY(-8px) rotate(1deg); }
+/* HERO PHOTO */
+.hero-photo-wrap {
+  position: relative;
+  width: 400px; max-width: 100%;
 }
-@keyframes float2 {
-  0%,100% { transform: translateY(0px) rotate(1deg); }
-  50% { transform: translateY(-12px) rotate(-1deg); }
+.hero-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 48px 120px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.06);
+}
+.hero-photo-img {
+  width: 100%; height: auto; display: block;
+  filter: saturate(0.45) brightness(0.70) contrast(1.15);
+  animation: photoReveal 2.2s 0.9s cubic-bezier(.23,1,.32,1) both;
+}
+@keyframes photoReveal {
+  from { filter: saturate(0) brightness(0) contrast(1.15); }
+  to   { filter: saturate(0.45) brightness(0.70) contrast(1.15); }
+}
+.hero-photo-frame::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(8,8,8,0.10) 0%,
+    transparent 30%,
+    transparent 50%,
+    rgba(8,8,8,0.90) 100%
+  );
+}
+.hero-photo-frame::after {
+  content: '';
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 3px;
+}
+/* Corner fiducials */
+.photo-corner {
+  position: absolute;
+  width: 18px; height: 18px;
+  z-index: 5; pointer-events: none;
+}
+.photo-corner-tl { top: 14px; left: 14px; border-top: 1.5px solid var(--gold); border-left: 1.5px solid var(--gold); }
+.photo-corner-tr { top: 14px; right: 14px; border-top: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold); }
+.photo-corner-bl { bottom: 52px; left: 14px; border-bottom: 1.5px solid var(--gold); border-left: 1.5px solid var(--gold); }
+.photo-corner-br { bottom: 52px; right: 14px; border-bottom: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold); }
+/* Name tag overlay */
+.photo-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 20px 20px 18px;
+  z-index: 5;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  background: rgba(8,8,8,0.25);
+  backdrop-filter: blur(8px);
+}
+.photo-name {
+  font-family: var(--serif);
+  font-size: 1.1rem; font-style: italic;
+  color: var(--text); line-height: 1;
+}
+.photo-meta {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 3px;
+}
+.photo-role {
+  font-family: var(--mono); font-size: 0.6rem;
+  color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase;
+}
+.photo-location {
+  font-family: var(--mono); font-size: 0.58rem;
+  color: var(--text-3); letter-spacing: 0.06em;
+  display: flex; align-items: center; gap: 5px;
+}
+.photo-location::before { content: '◎'; font-size: 0.52rem; color: var(--gold); }
+/* Vertical available label */
+.photo-side-label {
+  position: absolute;
+  right: -34px; top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: center;
+  font-family: var(--mono); font-size: 0.57rem;
+  color: var(--text-3); letter-spacing: 0.16em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 10px;
+  white-space: nowrap; pointer-events: none;
+}
+.avail-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 6px rgba(74,222,128,0.5);
+  transform: rotate(-90deg);
+  animation: breathe 2.5s ease-in-out infinite;
+  flex-shrink: 0;
 }
 
 /* ─────────────────────────────────────────
@@ -462,17 +549,19 @@ nav.scrolled {
 .proj-item {
   display: grid; grid-template-columns: 60px 1fr auto;
   gap: 32px; align-items: start;
-  padding: 36px 0; border-top: 1px solid var(--line);
+  padding: 36px 0 36px 20px; border-top: 1px solid var(--line);
   cursor: pointer; position: relative;
-  transition: background .2s;
+  transition: padding-left .3s cubic-bezier(.23,1,.32,1);
   text-decoration: none; color: inherit;
 }
-.proj-item::after {
-  content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1px;
-  background: var(--gold);
-  transition: width .5s cubic-bezier(.23,1,.32,1);
+.proj-item::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: var(--gold); transform: scaleY(0);
+  transition: transform .35s cubic-bezier(.23,1,.32,1);
+  transform-origin: top;
 }
-.proj-item:hover::after { width: 100%; }
+.proj-item:hover::before { transform: scaleY(1); }
+.proj-item:hover { padding-left: 28px; }
 .proj-item:last-child { border-bottom: 1px solid var(--line); }
 .proj-num { font-family: var(--mono); font-size: 0.68rem; color: var(--text-3); padding-top: 4px; }
 .proj-main {}
@@ -774,12 +863,12 @@ footer {
   <div class="hero-bg-glow"></div>
 
   <div class="hero-left">
-    <div class="hero-eyebrow">Full Stack Engineer · Ho Chi Minh City</div>
+    <div class="hero-eyebrow">Full Stack Engineer &nbsp;·&nbsp; Ho Chi Minh City, VN</div>
 
     <h1 class="hero-headline">
-      I build<br>
-      <span class="italic">scalable</span><br>
-      <span class="outline">digital</span> systems
+      Engineering<br>
+      <span class="italic">products</span> that<br>
+      scale &amp; endure
     </h1>
 
     <p class="hero-descriptor">
@@ -814,56 +903,24 @@ footer {
   </div>
 
   <div class="hero-right">
-    <div style="position:relative">
-      <!-- Floating badges -->
-      <div class="float-badge fb-1">
-        <div class="fb-icon" style="background:rgba(74,222,128,0.1);color:#4ade80;">✓</div>
-        <div class="fb-text">
-          <strong>Deployed to prod</strong>
-          2 mins ago
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-frame">
+        <div class="photo-corner photo-corner-tl"></div>
+        <div class="photo-corner photo-corner-tr"></div>
+        <div class="photo-corner photo-corner-bl"></div>
+        <div class="photo-corner photo-corner-br"></div>
+        <img class="hero-photo-img" src="avatar.png" alt="Nguyen Le Chan Nam" />
+        <div class="photo-info">
+          <div class="photo-name">Chan Nam</div>
+          <div class="photo-meta">
+            <div class="photo-role">Full Stack Engineer</div>
+            <div class="photo-location">Ho Chi Minh City, VN</div>
+          </div>
         </div>
       </div>
-      <div class="float-badge fb-2">
-        <div class="fb-icon" style="background:rgba(201,169,110,0.1);color:var(--gold);">⚡</div>
-        <div class="fb-text">
-          <strong>99.98% uptime</strong>
-          last 90 days
-        </div>
-      </div>
-      <div class="float-badge fb-3">
-        <div class="fb-icon" style="background:rgba(96,205,255,0.1);color:#60cdff;">PR</div>
-        <div class="fb-text">
-          <strong>PR #247 merged</strong>
-          main branch
-        </div>
-      </div>
-
-      <!-- Code window -->
-      <div class="code-window">
-        <div class="code-titlebar">
-          <div class="code-dot" style="background:#ff5f57"></div>
-          <div class="code-dot" style="background:#febc2e"></div>
-          <div class="code-dot" style="background:#28c840"></div>
-          <div class="code-filename">server/routes/api.ts</div>
-        </div>
-        <div class="code-body">
-<span class="l"><span class="ln">1</span><span class="cm">// Payment processing endpoint</span></span>
-<span class="l"><span class="ln">2</span><span class="kw">import</span> { <span class="ty">Request</span>, <span class="ty">Response</span> } <span class="kw">from</span> <span class="str">'express'</span></span>
-<span class="l"><span class="ln">3</span><span class="kw">import</span> { <span class="fn">validateSchema</span>, <span class="fn">rateLimit</span> } <span class="kw">from</span> <span class="str">'../middleware'</span></span>
-<span class="l"><span class="ln">4</span>&nbsp;</span>
-<span class="l"><span class="ln">5</span><span class="kw">export async function</span> <span class="fn">processPayment</span>(</span>
-<span class="l"><span class="ln">6</span>&nbsp;&nbsp;req<span class="op">:</span> <span class="ty">Request</span>, res<span class="op">:</span> <span class="ty">Response</span></span>
-<span class="l"><span class="ln">7</span>) {</span>
-<span class="l"><span class="ln">8</span>&nbsp;&nbsp;<span class="kw">const</span> { amount, currency, userId } <span class="op">=</span> req.body</span>
-<span class="l"><span class="ln">9</span>&nbsp;&nbsp;<span class="kw">const</span> txn <span class="op">=</span> <span class="kw">await</span> <span class="fn">stripe.create</span>({ amount })</span>
-<span class="l"><span class="ln">10</span>&nbsp;&nbsp;<span class="kw">await</span> <span class="fn">db.transactions.insert</span>({ txn, userId })</span>
-<span class="l"><span class="ln">11</span>&nbsp;&nbsp;res.<span class="fn">json</span>({ <span class="str">status</span><span class="op">:</span> <span class="str">'ok'</span>, txnId<span class="op">:</span> txn.id })<span class="code-cursor"></span></span>
-        </div>
-        <div class="code-status-bar">
-          <span class="status-ok">● TypeScript</span>
-          <span>Ln 11, Col 44</span>
-          <span style="margin-left:auto">UTF-8</span>
-        </div>
+      <div class="photo-side-label">
+        <div class="avail-dot"></div>
+        Available for work
       </div>
     </div>
   </div>
